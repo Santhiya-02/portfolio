@@ -274,7 +274,9 @@
     }
 
     async function callApi(useWebSearch) {
-    const payload = { contents: chatHistory };
+    const payload = { messages: chatHistory };
+
+
     if (useWebSearch) {
         payload.tools = [{ "google_search": {} }];
     }
@@ -364,8 +366,8 @@ return {
         if (context && !useWebSearch) {
             finalPrompt = ` Answer the user's question. Data: ${context}. User's question: ${question}`;
         }
+chatHistory.push({ role: 'user', content: finalPrompt });
 
-        chatHistory.push({ role: 'user', parts: [{ text: finalPrompt }] });
 
         const typingIndicator = addMessageToChat("...", 'ai');
         // This is the correct way to call the new function
@@ -375,7 +377,8 @@ return {
             typingIndicator.innerHTML = ""; // Clear the "..."
             addMessageToChat(aiResponse.text, 'ai', aiResponse.sources); // Create a new bubble with typewriter
             typingIndicator.parentElement.remove(); // remove the old bubble
-            chatHistory.push({ role: 'model', parts: [{ text: aiResponse.text }] });
+      chatHistory.push({ role: 'assistant', content: aiResponse.text });
+
         } else {
             typingIndicator.innerHTML = "Sorry, I couldn't get a response. Please check the API key and console for errors.";
         }
