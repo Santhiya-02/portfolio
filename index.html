@@ -299,7 +299,10 @@
         }
 
         const result = await response.json();
-        return { text: result?.candidates?.[0]?.content?.parts?.[0]?.text || "No response from API." };
+       return {
+  text: result?.choices?.[0]?.message?.content || "No response from API."
+};
+
 
     } catch (error) {  
         clearTimeout(timeoutId);
