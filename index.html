@@ -298,10 +298,16 @@
             return { text: "That’s an interesting question, but I’m here to walk you through my professional background. How can I help?" };
         }
 
-        const result = await response.json();
-       return {
-  text: result?.choices?.[0]?.message?.content || "No response from API."
+ const result = await response.json();
+console.log("FULL API RESPONSE:", result);
+
+return {
+  text:
+    result?.choices?.[0]?.message?.content ||
+    result?.error?.message ||
+    "No response from API."
 };
+
 
 
     } catch (error) {  
